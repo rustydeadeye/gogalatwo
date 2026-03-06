@@ -1,0 +1,50 @@
+/* ─── Page Loader ─── */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--color-bg);
+  will-change: transform;
+}
+
+.loader-veil--left  { left: 0; }
+.loader-veil--right { right: 0; }
+
+.loader-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.loader-mandala {
+  width: clamp(100px, 14vw, 180px);
+  height: clamp(100px, 14vw, 180px);
+  color: var(--color-accent);
+  opacity: 0;
+}
+
+.loader-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(8px);
+}

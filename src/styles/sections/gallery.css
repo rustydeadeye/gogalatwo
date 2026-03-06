@@ -1,0 +1,342 @@
+/* ─── Gallery Section ─── */
+
+.gallery-section {
+  position: relative;
+  background: var(--color-bg);
+}
+
+/* ─── Gallery Preamble (above the pin) ─── */
+
+.gallery-preamble {
+  padding: var(--section-pad-y) var(--section-pad-x) var(--space-12);
+}
+
+.gallery-preamble-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.gallery-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 200;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.gallery-heading-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.gallery-heading-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  color: var(--color-accent);
+}
+
+/* ─── Gallery Pin Wrapper ─── */
+/* Full-viewport pin container — GSAP sets position:fixed during the scroll phase.
+   display:flex + align-items:center vertically centres the track strip. */
+
+.gallery-pin-wrapper {
+  position: relative;
+  height: 100vh;    /* fallback for browsers without svh support */
+  height: 100svh;   /* small viewport height — excludes mobile browser chrome */
+  display: flex;
+  align-items: center;
+  overflow: hidden; /* clips off-screen panels while wrapper stays fixed during pin */
+}
+
+/* ─── Gallery Track (horizontal strip) ─── */
+
+.gallery-track {
+  display: flex;
+  align-items: stretch;
+  height: min(78vh, 720px);   /* breathing room above/below within the pin */
+  gap: clamp(16px, 2vw, 32px);
+  padding: 0 var(--section-pad-x);
+  will-change: transform;     /* GSAP translates via x */
+}
+
+/* ─── Gallery Panels ─── */
+
+.gallery-panel {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  clip-path: inset(0 100% 0 0); /* hidden by default; GSAP reveals each panel */
+  will-change: clip-path;
+}
+
+.gallery-panel-image {
+  overflow: hidden;
+  height: 100%;
+  position: relative;
+}
+
+.gallery-panel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+  display: block;
+}
+
+/* Panel sizes */
+.gallery-panel--portrait  { width: 420px; }
+.gallery-panel--quote     { width: 380px; display: flex; align-items: center; justify-content: center; }
+.gallery-panel--stack     { width: 480px; }
+.gallery-panel--wide      { width: 620px; }
+.gallery-panel--stat      { width: 340px; display: flex; align-items: center; justify-content: center; }
+.gallery-panel--framed    { width: 420px; }
+.gallery-panel--triple    { width: 520px; }
+.gallery-panel--bw        { width: 500px; }
+.gallery-panel--cta       { width: 420px; display: flex; align-items: center; justify-content: center; }
+
+/* ─── Panel: Quote ─── */
+
+.gallery-panel-quote-inner {
+  padding: var(--space-12);
+  text-align: center;
+}
+
+.gallery-quote {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+.gallery-quote-attr {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+/* ─── Panel: Stack ─── */
+
+.gallery-stack-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vw, 16px);
+  height: 100%;
+}
+
+.gallery-stack-inner .gallery-panel-image {
+  flex: 1;
+}
+
+/* ─── Panel: Stat ─── */
+
+.gallery-stat-inner {
+  padding: var(--space-12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.gallery-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 7vw, 96px);
+  font-weight: 300;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.gallery-stat-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.gallery-stat-divider {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--color-border-mid);
+  margin: var(--space-2) auto;
+}
+
+.gallery-stat-body {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ─── Panel: Framed ─── */
+
+.gallery-panel-image--framed {
+  position: relative;
+}
+
+.gallery-frame-svg {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  color: var(--color-accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Panel: Triple ─── */
+
+.gallery-triple-inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(8px, 1vw, 16px);
+  height: 100%;
+}
+
+.gallery-triple-large {
+  height: 100%;
+  width: 300px;
+}
+
+.gallery-triple-large .gallery-panel-image {
+  height: 100%;
+}
+
+.gallery-triple-small {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vw, 16px);
+  height: 100%;
+}
+
+.gallery-triple-small .gallery-panel-image {
+  flex: 1;
+}
+
+/* ─── Panel: CTA ─── */
+
+.gallery-cta-inner {
+  padding: var(--space-12);
+  text-align: center;
+}
+
+.gallery-cta-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-6);
+}
+
+.gallery-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-10);
+}
+
+.gallery-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-mid);
+  padding-bottom: 4px;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.gallery-cta-link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ─── Gallery Caption ─── */
+
+.gallery-caption {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 3;
+}
+
+/* ─── Gallery Responsive ─── */
+
+@media (max-width: 900px) {
+  .gallery-pin-wrapper {
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .gallery-track {
+    flex-direction: column;
+    height: auto;
+    gap: var(--space-6);
+    padding: 0 var(--section-pad-x);
+  }
+
+  .gallery-panel {
+    width: 100% !important;
+    height: clamp(260px, 50vw, 420px);
+    clip-path: inset(0 0 0 0); /* GSAP uses opacity on mobile instead */
+  }
+
+  .gallery-panel--quote,
+  .gallery-panel--stat,
+  .gallery-panel--cta {
+    height: auto;
+    padding: var(--space-16) var(--space-8);
+  }
+
+  .gallery-triple-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-triple-large {
+    width: 100%;
+    height: 300px;
+  }
+
+  .gallery-triple-small {
+    flex-direction: row;
+  }
+
+  .gallery-heading {
+    font-size: clamp(56px, 12vw, 100px);
+  }
+}

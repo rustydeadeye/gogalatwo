@@ -1,0 +1,210 @@
+/* ─── Services Section ─── */
+
+.services-section {
+  padding: var(--section-pad-y) var(--section-pad-x);
+  position: relative;
+  overflow: hidden;
+}
+
+.services-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  position: relative;
+}
+
+/* ─── Header ─── */
+
+.services-header {
+  margin-bottom: clamp(48px, 6vh, 80px);
+}
+
+.services-title {
+  font-size: var(--text-3xl);
+  margin-top: var(--space-3);
+}
+
+.services-title .line-inner {
+  opacity: 0;
+}
+
+/* ─── Services List ─── */
+
+.services-list {
+  position: relative;
+}
+
+/* ─── Individual Service Row ─── */
+
+.service-row {
+  border-top: 1px solid var(--color-border);
+  position: relative;
+  /* GSAP initial state */
+  opacity: 0;
+}
+
+.service-row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.service-row-collapsed {
+  width: 100%;
+  display: grid;
+  grid-template-columns: clamp(36px, 4vw, 56px) 1fr auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(20px, 3vh, 32px) 0;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.service-num {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  padding-top: 4px;
+}
+
+.service-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 50px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-text);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.service-row:hover .service-name {
+  transform: translateX(8px);
+}
+
+.service-descriptor {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 300;
+  color: var(--color-text-faint);
+  letter-spacing: 0.04em;
+}
+
+.service-arrow {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: color var(--dur-fast) ease;
+  will-change: transform;
+}
+
+.service-row:hover .service-arrow {
+  color: var(--color-accent);
+}
+
+.service-row-collapsed:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* ─── Expand Wrapper (height animated by GSAP) ─── */
+
+.service-expand-wrapper {
+  overflow: hidden;
+  height: 0;
+}
+
+.service-expand-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-12);
+  align-items: start;
+  padding: var(--space-8) 0 var(--space-12);
+  padding-left: calc(clamp(36px, 4vw, 56px) + var(--space-6));
+}
+
+.service-expand-copy {
+  max-width: 52ch;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.service-expand-copy p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.service-link {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border-mid);
+  padding-bottom: 3px;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.service-link:hover {
+  border-color: var(--color-accent);
+}
+
+.service-expand-image {
+  width: clamp(200px, 22vw, 400px);
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+  flex-shrink: 0;
+}
+
+.service-expand-image img {
+  width: 100%;
+  height: clamp(150px, 18vw, 300px);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ─── Background mandala watermark ─── */
+
+.services-watermark {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(100px, 12vw, 180px));
+  transform: translateY(-50%);
+  width: clamp(280px, 35vw, 500px);
+  height: clamp(280px, 35vw, 500px);
+  color: var(--color-accent);
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+/* ─── Services Responsive ─── */
+
+@media (max-width: 900px) {
+  .service-expand-content {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .service-expand-image {
+    width: 100%;
+  }
+
+  .service-name {
+    font-size: clamp(22px, 5vw, 36px);
+  }
+}

@@ -1,0 +1,91 @@
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  cursor: auto !important;
+}
+
+html.reduced-motion .cursor-dot,
+html.reduced-motion .cursor-ring {
+  display: none !important;
+}
+
+html.reduced-motion .hero-eyebrow,
+html.reduced-motion .hero-title .line-inner,
+html.reduced-motion .hero-tagline,
+html.reduced-motion .hero-cta-wrap,
+html.reduced-motion .hero-badge-wrap,
+html.reduced-motion .hero-marquee,
+html.reduced-motion .about-h2 .line-inner,
+html.reduced-motion .about-body p,
+html.reduced-motion .services-title .line-inner,
+html.reduced-motion .service-row,
+html.reduced-motion .gallery-heading,
+html.reduced-motion .gallery-panel,
+html.reduced-motion .contact-title .line-inner,
+html.reduced-motion .contact-body,
+html.reduced-motion .contact-details {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.reduced-motion .hero-image-wrapper,
+html.reduced-motion .service-expand-image,
+html.reduced-motion .gallery-panel {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+html.reduced-motion .gallery-pin-wrapper {
+  height: auto;
+  overflow: visible;
+}
+
+html.reduced-motion .gallery-track {
+  flex-direction: column;
+  height: auto;
+  gap: var(--space-6);
+  transform: none !important;
+}
+
+html.reduced-motion .gallery-panel {
+  width: 100% !important;
+  height: clamp(260px, 50vw, 420px);
+}
+
+html.reduced-motion .gallery-panel--quote,
+html.reduced-motion .gallery-panel--stat,
+html.reduced-motion .gallery-panel--cta {
+  height: auto;
+  padding: var(--space-16) var(--space-8);
+}
+
+html.reduced-motion .gallery-triple-inner {
+  grid-template-columns: 1fr;
+}
+
+html.reduced-motion .gallery-triple-large {
+  width: 100%;
+  height: 300px;
+}
+
+html.reduced-motion .gallery-triple-small {
+  flex-direction: row;
+}
+
+html.reduced-motion .venues-title .line-inner,
+html.reduced-motion .venues-subtitle,
+html.reduced-motion .venue-item-text {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.reduced-motion .venue-image-wrap {
+  clip-path: inset(0 0% 0 0) !important;
+}
